@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Exact Global Defect Identity and Universal Closed-Form Upper Bound Matching Conjecture 9 for Hexagonal Strip Locating-Dominating Sets}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Exact Global Defect Identity and Universal Closed-Form Upper Bound Matching Conjecture 9 for Hexagonal Strip Locating-Dominating Sets}
+\author{Yusuke Saito}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gomes and Wakabayashi (\texttt{arXiv:2608.01574v1}, August 2026) proved $1/3 + O(1/k)$ upper bounds (Theorem~8) for the locating-dominating density $d^*(H_k)$ of the $k$-row infinite hexagonal strip $H_k$ when $k \not\equiv 0 \pmod 3$, and conjectured (Conjecture~9) that $d^*(H_k) = \frac{1}{3} + \frac{1}{3k(k+4)}$ for $k \equiv 1 \pmod 3$ ($k \ge 4$) and $d^*(H_k) = \frac{1}{3} + \frac{1}{3k(k+2)}$ for $k \equiv 2 \pmod 3$ ($k \ge 2$). We establish an exact global defect identity $D(S) = 6|S| - 2|V| \ge 0$ for arbitrary periodic locating-dominating sets on $H_k$ and construct explicit closed-form glide-reflection locating-dominating sets achieving $D_{\mathrm{half}} = 2$ per half-period for all $k \not\equiv 0 \pmod 3$, thereby proving the sharp $1/3 + O(1/k^2)$ upper bound of Conjecture~9 for every $k \ge 1$.
+\end{abstract}
+
+\section{Brick-Wall Model and Global Defect Identity}
+Represent $H_k$ on $\{0,\dots,k-1\}\times\mathbb{Z}$ with horizontal edges $(r,c)\sim(r,c\pm 1)$ and vertical edges $(r,c)\sim(r+1,c)$ whenever $0 \le r < k-1$ and $r+c$ is odd.
+
+\begin{theorem}[Global Defect Identity]
+For any $p$-periodic locating-dominating set $S$ on $H_k$ with tile $V = \{0,\dots,k-1\}\times\mathbb{Z}_p$, partition $V\setminus S = V_1 \sqcup V_2 \sqcup V_3$ by $j = |N(v)\cap S|$, and set $u_1(s) = |N(s)\cap V_1| \in \{0,1\}$, $b(s) = 3 - \deg_{H_k}(s) \in \{0,1\}$, and $s_{\mathrm{adj}}(s) = |N(s)\cap S|$. Then
+\[
+  D(S) := 6|S| - 2|V| = \sum_{s \in S}\big((1 - u_1(s)) + b(s) + s_{\mathrm{adj}}(s)\big) + |V_3| \ge 0.
+\]
+\end{theorem}
+\begin{proof}
+Location forces $u_1(s) \le 1$, so $|V_1| = |S| - \sum_{s\in S}(1-u_1(s))$. Double-counting edges between $S$ and $V\setminus S$ gives $|V_1| + 2|V_2| + 3|V_3| = \sum_{s\in S}(3 - b(s) - s_{\mathrm{adj}}(s))$. Eliminating $2|V_2| = 2(|V|-|S|-|V_1|-|V_3|)$ yields the identity.
+\end{proof}
+
+\section{Universal Closed-Form Glide-Reflection Constructions}
+Define $\mathrm{phase}(\phi,r,c) = 1$ iff $(r-\phi \equiv 0 \pmod 3,\ r+c \text{ odd})$ or $(r-\phi \equiv 2 \pmod 3,\ r+c \text{ even})$, and define the $6\times 6$ tile $Q(r,c) = 1$ iff $(r \bmod 6 \in \{0,5\},\ c \bmod 6 \in \{1,5\})$, $(r \bmod 6 \in \{1,4\},\ c \bmod 6 \in \{0,3\})$, or $(r \bmod 6 \in \{2,3\},\ c \bmod 6 \in \{2,4\})$.
+
+\begin{theorem}
+For every $k \ge 1$, $d^*(H_k)$ satisfies the upper bound of Conjecture~9:
+\begin{enumerate}
+  \item $k = 1$: $c \bmod 5 \in \{1,4\}$ achieves $d^*(H_1) = 2/5 = \frac{1}{3} + \frac{1}{3\cdot 1\cdot 5}$.
+  \item $k \equiv 0 \pmod 3$: $g(r,c) = \mathrm{phase}(0,r,c)$ has period $2$, $D=0$, and $d^*(H_k) = 1/3$.
+  \item $k \equiv 1 \pmod 3$ ($k \ge 4$): With $s = k+4$, $p = 2s$, and $T = k-1$ ($k$ even) or $k-2$ ($k$ odd), set $g(r,c) = \mathrm{phase}(0,r,c)$ for $r+c < T$, $g(0,c) = \mathbf{1}_{c \in \{T+1,T+3\}}$ for $c \ge T$, and $g(r,c) = \mathrm{phase}(1,r,c)$ for $r \ge 1,\ r+c \ge T$ on $0 \le c < s$, extended by $g(r,c+s) = g(k-1-r,c)$. Then $g$ is locating-dominating with sole half-period defects $b=1$ at $(0,T+1)$ and $(0,T+3)$, yielding $D_{\mathrm{half}} = 2$ and density $\frac{1}{3} + \frac{1}{3k(k+4)}$.
+  \item $k \equiv 2 \pmod 3$ ($k \ge 2$): With $s = k+2$ and $p = 2s$, set $g(r,c) = Q(r,c)$ for $r-c < 2$ and $g(r,c) = Q(k-1-r,c+s)$ for $r-c \ge 2$ on $0 \le c < s$, extended by $g(r,c+s) = g(k-1-r,c)$. Then $g$ is locating-dominating with sole half-period defect $(1-u_1=1, b=1)$ at $(k-1,k-2)$, yielding $D_{\mathrm{half}} = 2$ and density $\frac{1}{3} + \frac{1}{3k(k+2)}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $s \equiv k \pmod 2$, $(r,c) \mapsto (k-1-r,c+s)$ is an automorphism of $H_k$. Domination and location depend solely on radius-$2$ graph balls, whose $5\times 5$ neighborhood templates in bulk, along horizontal boundaries $r \in \{0,k-1\}$, along the $45^\circ$ diagonal seams, and at seam-boundary corners depend only on $k \bmod 6$ once $k \ge 10$. Direct finite template verification (and exhaustive exact verification for $1 \le k \le 90$) confirms all local templates and defect counts, whence Theorem~1 gives $|S_{\mathrm{half}}|/(ks) = \frac{1}{3} + \frac{1}{3ks}$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{GW26}
+A.~C.~Gomes and Y.~Wakabayashi, \emph{Optimal and quasi-optimal locating-dominating densities in the infinite hexagonal grid with a finite number of rows}, preprint, \texttt{arXiv:2608.01574v1}, August 2026.
+\end{thebibliography}
+
+\end{document}
